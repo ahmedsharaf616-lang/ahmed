@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحمد شرف - محاسب محترف</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .job-title {
+            font-size: 1.5em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20ba5a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-email {
+            background: #EA4335;
+            color: white;
+        }
+
+        .btn-email:hover {
+            background: #d33426;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(234, 67, 53, 0.4);
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 45px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            color: #333;
+            line-height: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .experience-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .company-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .location-date {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .experience-item ul {
+            margin-right: 20px;
+        }
+
+        .experience-item li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .education-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #667eea30;
+        }
+
+        .education-box h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .languages {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            color: white;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .job-title {
+                font-size: 1.2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>أحمد شرف</h1>
+                <div class="job-title">محاسب محترف</div>
+                <div class="contact-info">
+                    <div class="contact-item">📍 مصر</div>
+                </div>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/201008142952" class="btn btn-whatsapp" target="_blank">
+                        📱 تواصل عبر واتساب
+                    </a>
+                    <a href="mailto:ahmedsharaf616@gmail.com" class="btn btn-email">
+                        ✉️ إرسال بريد إلكتروني
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">🎯 الملخص المهني</h2>
+                <div class="summary">
+                    محاسب محترف يمتلك أكثر من 12 عامًا من الخبرة العملية في مجال المحاسبة والإدارة المالية. متخصص في إعداد القيود اليومية، ومتابعة الحسابات المدينة والدائنة، وتسوية الحسابات البنكية. متمكن من استخدام Microsoft Excel لإعداد التقارير المالية وتحليل البيانات بدقة. أسعى لتوظيف خبرتي ومهاراتي للمساهمة في تحسين الكفاءة المالية وتحقيق أهداف المؤسسة.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💼 الخبرات العملية</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company-name">محاسب – شركة شتية للأدوات الصحية</div>
+                            <div class="location-date">القاهرة، مصر | من 2016 حتى الآن</div>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>إعداد القيود اليومية ومتابعة الحسابات البنكية.</li>
+                        <li>مراجعة الفواتير وسجلات العملاء والموردين.</li>
+                        <li>إعداد التقارير المالية الدورية ومتابعة المصروفات والإيرادات.</li>
+                        <li>استخدام برنامج Excel لإعداد التحليلات المالية والتقارير التفصيلية.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company-name">محاسب – شركة منهل الخير</div>
+                            <div class="location-date">المملكة العربية السعودية | من 2013 إلى 2016</div>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>إعداد الميزانيات الشهرية والتقارير المالية.</li>
+                        <li>متابعة الذمم المدينة والدائنة.</li>
+                        <li>المشاركة في الجرد السنوي وتدقيق الحسابات.</li>
+                        <li>المساهمة في إعداد القوائم المالية الختامية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎓 المؤهل العلمي</h2>
+                <div class="education-box">
+                    <h3>بكالوريوس تجارة – قسم محاسبة</h3>
+                    <p><strong>جامعة الإسكندرية</strong> – 2010</p>
+                    <p>التقدير: جيد</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💡 المهارات</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">إعداد القوائم والتقارير المالية</div>
+                    <div class="skill-item">تحليل البيانات باستخدام Excel</div>
+                    <div class="skill-item">إدارة الحسابات المدينة والدائنة</div>
+                    <div class="skill-item">تسوية الحسابات البنكية</div>
+                    <div class="skill-item">دقة عالية في تسجيل العمليات</div>
+                    <div class="skill-item">العمل الجماعي وتحمل الضغط</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🌐 اللغات</h2>
+                <div class="languages">
+                    <div class="language-item">العربية: اللغة الأم</div>
+                    <div class="language-item">الإنجليزية: مستوى جيد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
